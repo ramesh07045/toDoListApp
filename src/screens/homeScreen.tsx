@@ -14,6 +14,7 @@ import { useNavigation } from "@react-navigation/native";
 import { AppColors } from "../constants/appcolors";
 import { Icon, SearchBar } from "@rneui/base";
 import DrawerView from "./drawer/drawerView";
+import { AppFonts } from "../constants/appFonts";
 
 // Enable LayoutAnimation on Android
 if (Platform.OS === "android" && UIManager.setLayoutAnimationEnabledExperimental) {
@@ -59,6 +60,9 @@ const HomeScreen = () => {
                 inputContainerStyle={styles.searchBarInput}
                 lightTheme
                 round
+                inputStyle={{
+                    fontFamily: AppFonts.normal,
+                }}
             />
 
             {/* Task List */}
@@ -111,12 +115,13 @@ const styles = StyleSheet.create({
         flexDirection: "row",
         alignItems: "center",
         padding: 16,
+        marginTop: 20,
     },
     headerTitle: {
         color: AppColors?.textPrimary,
         fontSize: 20,
-        fontWeight: "bold",
         marginLeft: 10,
+        fontFamily: AppFonts.bold,
     },
     searchBarContainer: {
         backgroundColor: "transparent",
@@ -125,7 +130,7 @@ const styles = StyleSheet.create({
     },
     searchBarInput: {
         backgroundColor: AppColors?.backgroundLight,
-        height: 40,
+        height: 45,
     },
     taskItem: {
         backgroundColor: AppColors?.primaryLight,
@@ -137,7 +142,7 @@ const styles = StyleSheet.create({
     taskText: {
         fontSize: 16,
         color: AppColors?.textPrimary,
-        fontWeight: "bold",
+        fontFamily: AppFonts.italic
     },
     taskDescription: {
         fontSize: 14,
