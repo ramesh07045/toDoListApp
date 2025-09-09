@@ -39,10 +39,8 @@ const HomeScreen = () => {
         setExpandedId(expandedId === id ? null : id);
     };
 
-    return (
-        <DrawerView childerStyle={styles.container}>
-            {/* <View style={styles.container}> */}
-            <StatusBar backgroundColor={AppColors?.primary} barStyle="light-content" />
+    const listHeaderComponent = () => (
+        <View>
             {/* Header with Drawer Icon */}
             <View style={styles.header}>
                 <TouchableOpacity onPress={() => navigation.openDrawer()}>
@@ -64,28 +62,37 @@ const HomeScreen = () => {
                     fontFamily: AppFonts.normal,
                 }}
             />
+        </View>
+    )
 
+    const renderItem = ({ item }) => {
+        const isExpanded = expandedId === item.id;
+        return (
+            <TouchableOpacity
+                style={styles.taskItem}
+                onPress={() => toggleExpand(item.id)}
+                activeOpacity={0.8}
+            >
+                <Text style={styles.taskText}>{item.title}</Text>
+                {isExpanded && (
+                    <Text style={styles.taskDescription}>{item.description}</Text>
+                )}
+            </TouchableOpacity>
+        );
+    }
+
+    return (
+        <DrawerView childerStyle={styles.container}>
+            {/* <View style={styles.container}> */}
+            <StatusBar backgroundColor={AppColors?.primary} barStyle="light-content" />
             {/* Task List */}
             <FlatList
                 data={tasks.filter((item) =>
                     item.title.toLowerCase().includes(search.toLowerCase())
                 )}
                 keyExtractor={(item) => item.id}
-                renderItem={({ item }) => {
-                    const isExpanded = expandedId === item.id;
-                    return (
-                        <TouchableOpacity
-                            style={styles.taskItem}
-                            onPress={() => toggleExpand(item.id)}
-                            activeOpacity={0.8}
-                        >
-                            <Text style={styles.taskText}>{item.title}</Text>
-                            {isExpanded && (
-                                <Text style={styles.taskDescription}>{item.description}</Text>
-                            )}
-                        </TouchableOpacity>
-                    );
-                }}
+                ListHeaderComponent={listHeaderComponent}
+                renderItem={renderItem}
                 ListEmptyComponent={
                     <Text style={styles.emptyText}>No tasks found</Text>
                 }
@@ -94,7 +101,7 @@ const HomeScreen = () => {
             {/* Floating Action Button */}
             <TouchableOpacity
                 style={styles.fab}
-                onPress={() => console.log("Add Task Pressed")}
+                onPress={() => navigation.navigate("AddTaskScreen")}
             >
                 <Icon type="material" name="add" size={28} color={AppColors?.textInverse} />
             </TouchableOpacity>

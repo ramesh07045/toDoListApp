@@ -1,5 +1,4 @@
 import { useDrawerProgress } from "@react-navigation/drawer"
-import { View } from "react-native"
 import Animated, { interpolate, useAnimatedStyle } from "react-native-reanimated"
 
 
