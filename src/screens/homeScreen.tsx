@@ -15,6 +15,7 @@ import { AppColors } from "../constants/appcolors";
 import { Icon, SearchBar } from "@rneui/base";
 import DrawerView from "./drawer/drawerView";
 import { AppFonts } from "../constants/appFonts";
+import { useSelector } from "react-redux";
 
 // Enable LayoutAnimation on Android
 if (Platform.OS === "android" && UIManager.setLayoutAnimationEnabledExperimental) {
@@ -25,6 +26,7 @@ const HomeScreen = () => {
     const navigation = useNavigation();
     const [search, setSearch] = useState("");
     const [expandedId, setExpandedId] = useState(null);
+    const { isDark } = useSelector((state) => state.theme)
 
     // Dummy list data with description
     const tasks = [
@@ -40,8 +42,7 @@ const HomeScreen = () => {
     };
 
     return (
-        <DrawerView childerStyle={styles.container}>
-            {/* <View style={styles.container}> */}
+        <View style={[styles.container, { backgroundColor: isDark ? AppColors?.darkBackgroundLight : AppColors?.background }]}>
             <StatusBar backgroundColor={AppColors?.primary} barStyle="light-content" />
             {/* Header with Drawer Icon */}
             <View style={styles.header}>
@@ -98,8 +99,7 @@ const HomeScreen = () => {
             >
                 <Icon type="material" name="add" size={28} color={AppColors?.textInverse} />
             </TouchableOpacity>
-            {/* </View> */}
-        </DrawerView>
+        </View>
 
     );
 };
@@ -109,7 +109,6 @@ export default HomeScreen;
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        backgroundColor: AppColors?.background,
     },
     header: {
         flexDirection: "row",
@@ -156,7 +155,7 @@ const styles = StyleSheet.create({
     },
     fab: {
         position: "absolute",
-        bottom: 20,
+        bottom: 100,
         right: 20,
         backgroundColor: AppColors?.primary,
         width: 56,

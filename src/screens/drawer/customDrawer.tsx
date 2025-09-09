@@ -2,8 +2,15 @@ import { DrawerContentScrollView, DrawerItem } from "@react-navigation/drawer";
 import { View, Text, Image, StyleSheet, SafeAreaView } from "react-native";
 import Icon from "react-native-vector-icons/MaterialCommunityIcons";
 import { AppColors } from "../../constants/appcolors";
+import { useDispatch, useSelector } from "react-redux";
+import { useState } from "react";
+import { Switch } from "@rneui/base";
+import { toggleTheme } from "../../redux/slice/themeSlice";
+import { AppFonts } from "../../constants/appFonts";
 
 const CustomDrawer = (props) => {
+    const { isDark } = useSelector((state) => state.theme)
+    const dispatch = useDispatch()
     const drawerItems = [
         { label: "Home", icon: "home-outline", route: "Home" },
         { label: "Tasks", icon: "check-circle-outline", route: "Tasks" },
@@ -17,17 +24,32 @@ const CustomDrawer = (props) => {
         <SafeAreaView style={{ flex: 1 }}>
             <View style={{ flex: 1 }}>
                 {/* Top Profile Section */}
-                <View style={styles.profileSection}>
-                    <Image
-                        source={{ uri: "https://randomuser.me/api/portraits/men/41.jpg" }}
-                        style={styles.profileImage}
-                    />
-                    <Text style={styles.profileName}>John Doe</Text>
-                    <Text style={styles.profileEmail}>john.doe@example.com</Text>
+                <View style={[styles.profileSection, { backgroundColor: isDark ? AppColors.primaryDark : AppColors.primary }]}>
+                    <View>
+                        <Image
+                            source={{ uri: "https://randomuser.me/api/portraits/men/41.jpg" }}
+                            style={styles.profileImage}
+                        />
+                        <Text style={styles.profileName}>John Doe</Text>
+                        <Text style={styles.profileEmail}>john.doe@example.com</Text>
+                    </View>
+                    <View style={{ width: 105, left: -20 }}>
+                        <Text style={{ color: AppColors.textInverse, fontFamily: AppFonts.bold }}>
+                            {isDark ? "Dark Mode 🌙" : "Light Mode ☀️"}
+                        </Text>
+                        <Switch
+                            trackColor={{ false: "#767577", true: "#81b0ff" }}
+                            thumbColor={isDark ? "#f5dd4b" : "#f4f3f4"}
+                            onValueChange={() => {
+                                dispatch(toggleTheme())
+                            }}
+                            value={isDark}
+                        />
+                    </View>
                 </View>
 
                 {/* Custom Drawer Items */}
-                <DrawerContentScrollView {...props} contentContainerStyle={{ backgroundColor: AppColors.primary }}>
+                <DrawerContentScrollView {...props} contentContainerStyle={{ backgroundColor: isDark ? AppColors.primaryDark : AppColors.primary }}>
                     <View style={{ flex: 1 }}>
                         {drawerItems.map((item, index) => {
                             const isFocused = props.state.index === index;
@@ -95,11 +117,11 @@ const CustomDrawer = (props) => {
 
 const styles = StyleSheet.create({
     profileSection: {
-        backgroundColor: AppColors.primary,
+        flexDirection: "row",
         padding: 20,
+        marginTop: 50,
         alignItems: "center",
-        justifyContent: "center",
-        marginTop: 50
+        justifyContent: "space-between",
     },
     profileImage: {
         width: 70,

@@ -1,5 +1,4 @@
 import { useDrawerProgress } from "@react-navigation/drawer"
-import { View } from "react-native"
 import Animated, { interpolate, useAnimatedStyle } from "react-native-reanimated"
 
 
@@ -23,7 +22,7 @@ const DrawerView = ({ children, childerStyle }) => {
         }
     })
     return (
-        <Animated.View style={[{ flex: 1 }, childerStyle, style]}>
+        <Animated.View style={[{ flex: 1, overflow: 'hidden' }, childerStyle, style]}>
             {children}
         </Animated.View>
     )
