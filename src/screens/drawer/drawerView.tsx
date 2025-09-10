@@ -22,7 +22,7 @@ const DrawerView = ({ children, childerStyle }) => {
         }
     })
     return (
-        <Animated.View style={[{ flex: 1 }, childerStyle, style]}>
+        <Animated.View style={[{ flex: 1, overflow: 'hidden' }, childerStyle, style]}>
             {children}
         </Animated.View>
     )

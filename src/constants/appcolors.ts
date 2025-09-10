@@ -4,7 +4,7 @@
 export const AppColors = {
     // Primary brand colors
     primary: "#4CAF50",     // Main accent color (buttons, highlights)
-    primaryDark: "#388E3C", // Darker shade for press states
+    primaryDark: "#28552aff", // Darker shade for press states
     primaryLight: "#C8E6C9", // Light shade for backgrounds
 
     // Secondary colors
@@ -16,6 +16,10 @@ export const AppColors = {
     background: "#FFFFFF", // Default screen background
     backgroundLight: "#F5F5F5", // Light gray background
     backgroundDark: "#121212",  // For dark mode
+
+    darkBackground: "#121212", // Main dark mode darkBackground
+    darkBackgroundLight: "#5e5e5eff", // For cards or sections
+    darkBackgroundDark: "#0A0A0A", // Pure dark
 
     // Text colors
     textPrimary: "#212121", // Main text
@@ -35,5 +39,9 @@ export const AppColors = {
     // Transparent overlays
     overlayLight: "rgba(255, 255, 255, 0.7)",
     overlayDark: "rgba(0, 0, 0, 0.5)",
+
+    //colors
+    grey: '#808080'
 };
+
 
