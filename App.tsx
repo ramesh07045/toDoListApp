@@ -12,6 +12,7 @@ import DrawerNavigator from './src/screens/drawer/drawerNavigator';
 import { Provider } from 'react-redux';
 import { Store } from './src/redux/store';
 import TopTab from './src/screens/topTab/topTab';
+import AddTaskScreen from './src/screens/addScreen';
 
 function App() {
   const Stack = createNativeStackNavigator()
@@ -23,6 +24,7 @@ function App() {
           <Stack.Screen name="TopTab" component={TopTab} />
           {/* Splash screen first */}
           <Stack.Screen name="Splash" component={SplashScreen} />
+          <Stack.Screen name="AddTaskScreen" component={AddTaskScreen} />
 
           {/* Drawer as main app */}
           <Stack.Screen name="MainDrawer" component={DrawerNavigator} />
@@ -31,5 +33,4 @@ function App() {
     </Provider>
   );
 }
-
 export default App;
